@@ -17,12 +17,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install mihomo
+        # 给 build.py 编译 .mrs 用；下载失败也不阻塞构建（build.py 找不到二进制时只跳过 .mrs）
+        continue-on-error: true
+        run: |
+          TAG=$(curl -s https://api.github.com/repos/MetaCubeX/mihomo/releases/latest | python3 -c "import json,sys; print(json.load(sys.stdin)['tag_name'])")
+          curl -sL -o /tmp/mihomo.gz "https://github.com/MetaCubeX/mihomo/releases/download/${TAG}/mihomo-linux-amd64-${TAG}.gz"
+          gzip -dc /tmp/mihomo.gz > /tmp/mihomo && chmod +x /tmp/mihomo
+          /tmp/mihomo -v
       - name: Build
+        env:
+          MIHOMO_BIN: /tmp/mihomo
         run: python3 scripts/build.py
       - name: Commit if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add fakeip-filter.list fakeip-filter-classical.yaml state.json reports/latest.md reports/latest.json snapshots/
+          git add fakeip-filter.list fakeip-filter-classical.yaml fakeip-filter.mrs state.json reports/latest.md reports/latest.json snapshots/
           git diff --cached --quiet || git commit -m "chore: update fake-ip-filter $(date -u +%Y-%m-%d)"
           git push
