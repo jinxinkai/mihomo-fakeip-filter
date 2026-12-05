@@ -1,0 +1,76 @@
+# 上游来源清单 —— build.py 只读这份文件
+# 分层（见 README）：
+#   core    : 根上游 + 手工精选，默认启用，任一失败则构建失败
+#   merged  : 已合并的聚合产物，默认启用（和 core 重叠由去重消化）
+#   crosscheck: 交叉核对，默认不启用（--include-crosscheck 开启），只进报告不进成品，
+#               除非它独有的条目经人工确认后移到 overlays/manual.list
+# 格式说明见 scripts/build.py 的 parse_*()
+
+sources:
+  # --- core: v2fly 根上游（MetaCubeX meta-rules-dat 的 private/connectivity-check/
+  # category-ntp/category-stun 就是编译自这 4 个，所以这里只取 v2fly 一份，不重复取）---
+  - id: v2fly-private
+    tier: core
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/private
+    format: v2fly
+    note: 局域网/特殊域/路由器管理页；v2fly include 递归解析
+  - id: v2fly-connectivity-check
+    tier: core
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/connectivity-check
+    format: v2fly
+    note: Apple/Google/Microsoft 等连通性检测域名
+  - id: v2fly-category-ntp
+    tier: core
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ntp
+    format: v2fly
+    note: NTP；include:category-ntp-cn / category-ntp-jp 递归解析
+  - id: v2fly-category-stun
+    tier: core
+    url: https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-stun
+    format: v2fly
+    note: STUN/TURN 端点，359 行上下
+
+  # --- core: 手工精选 ---
+  - id: shellcrash
+    tier: core
+    url: https://raw.githubusercontent.com/juewuy/ShellCrash/dev/public/fake_ip_filter.list
+    format: plain
+    note: 13.7k star，手工维护的 LAN/NTP/STUN/NCSI/游戏/音乐/QQ 登录等
+  - id: blackmatrix7-lan
+    tier: core
+    url: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list
+    format: classical
+    note: Lan 分类，文件头自带 UPDATED 时间戳；只补 private
+
+  # --- merged: 已合并聚合 ---
+  - id: dustinwin-fakeip-filter
+    tier: merged
+    url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/fakeip-filter.list
+    format: plain
+    note: 每天 03:00 北京时间构建，来源 = v2fly category-ntp + category-stun + ShellCrash
+  - id: dustinwin-private
+    tier: merged
+    url: https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/private.list
+    format: plain
+    note: v2fly private + 面板域名（yacd/metacubex/dash.sing-box.app 等）
+  - id: quixoticheart-fake-ip-filter
+    tier: merged
+    url: https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/fake-ip-filter.list
+    format: plain
+    note: 每天 07:30 北京时间构建，来源 = ShellCrash + vernesong/OpenClash；分支名就是 ruleset
+
+  # --- crosscheck: 默认不进成品 ---
+  - id: void-rules-bypass
+    tier: crosscheck
+    url: https://raw.githubusercontent.com/VoidInTheShell/void-rules/main/dist/fake-ip-bypass/mihomo-classical.yaml
+    format: classical
+    note: 每天 00:17 UTC 构建，合并 DustinWin/RFM/QuixoticHeart/ShellCrash/MetaCubeX/blackmatrix7；体量大（3000+ 行，含游戏/直连类），只做核对
+
+# 明确排除，不进构建（原因见 README）
+rejected:
+  - id: qichiyuhub-rule
+    url: https://raw.githubusercontent.com/qichiyuhub/rule/main/rules/fakeipfilter-cn.list
+    reason: 仓库 README 自述“只作为视频演示用途”，16 个 commit，fakeipfilter-cn.list 自 2026-08-16 后无更新；内容与 ShellCrash 高度重合，无增量
+  - id: metacubex-yaml
+    url: https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.yaml
+    reason: 不是独立上游，是 v2fly private 等 4 个分类的编译产物；取 v2fly 一份即可，避免重复计数。另：该仓库无 fakeip-filter.yaml（404）
