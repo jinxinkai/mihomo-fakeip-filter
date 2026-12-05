@@ -1,0 +1,28 @@
+name: update fake-ip-filter
+
+on:
+  schedule:
+    # 每天 00:00 UTC = 08:00 北京时间，晚于 DustinWin 03:00 和 QuixoticHeart 07:30 的构建
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: python3 scripts/build.py
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add fakeip-filter.list fakeip-filter-classical.yaml state.json reports/latest.md reports/latest.json snapshots/
+          git diff --cached --quiet || git commit -m "chore: update fake-ip-filter $(date -u +%Y-%m-%d)"
+          git push
