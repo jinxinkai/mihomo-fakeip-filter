@@ -1,0 +1,6 @@
+# 手工补充：上游没有、但你确认要进 fake-ip-filter 的条目
+# 格式和上游 plain 列表一样：+.example.com / example.com / time.*.com
+# 每条请在后面留一行注释写原因，例：
+# +.example.com  # 原因：xxx 必须拿真实 IP，否则 xxx 坏掉
+
+# （目前为空，首版先跑上游合并）
