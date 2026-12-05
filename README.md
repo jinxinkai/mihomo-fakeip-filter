@@ -3,31 +3,45 @@
 给 mihomo 用的 fake-ip-filter 合并列表：哪些域名**不要**拿 fake-ip，要拿真实 IP。
 
 成品（每天自动构建）：
-- `fakeip-filter.list` — `behavior: domain` 的 rule-provider，`format: text`，可直接订阅
+- `fakeip-filter.mrs` — `behavior: domain` 的 rule-provider，`format: mrs`（二进制，体积小、加载快），**推荐引用这个**
+- `fakeip-filter.list` — 同上，`format: text` 的纯文本版，可直接订阅或粘贴
 - `fakeip-filter-classical.yaml` — `behavior: classical` 的版本（`payload:`）
 - `reports/latest.md` — 每次构建的增删报告
 
-## 怎么用
+## 怎么用（只引用 mrs）
 
 ```yaml
-dns:
-  enhanced-mode: fake-ip
-  fake-ip-filter:
-    - rule-set:FakeIPFilter
-
 rule-providers:
   FakeIPFilter:
     type: http
     behavior: domain
-    format: text
+    format: mrs
     interval: 86400
-    url: https://raw.githubusercontent.com/jinxinkai/mihomo-fakeip-filter/main/fakeip-filter.list
-    path: ./ruleset/fakeip-filter.list
+    url: https://raw.githubusercontent.com/jinxinkai/mihomo-fakeip-filter/main/fakeip-filter.mrs
+    path: ./ruleset/fakeip-filter.mrs
+
+dns:
+  enhanced-mode: fake-ip
+  fake-ip-filter:
+    - "rule-set:FakeIPFilter"
 ```
 
-仓库名先按 `jinxinkai/mihomo-fakeip-filter` 写，建仓时名字不一样就把上面 URL 和 `scripts/build.py` 里的 User-Agent 一起改掉。
+`fake-ip-filter` 里 `"rule-set:xxx"` 引用的是上面定义的 rule-provider（只支持 behavior `domain` / `classical`，本仓库是 `domain`）。不想用 mrs 时把 `format` 改回 `text`、URL 换成 `fakeip-filter.list` 即可；也可以直接把 `fakeip-filter.list` 的内容粘进 `dns.fake-ip-filter`。注意它只是 DNS 层面的“拿真实 IP”，不决定走 DIRECT 还是 PROXY，分流还是看 `rules:`。
 
-也可以直接把 `fakeip-filter.list` 的内容粘进 `dns.fake-ip-filter`。注意它只是 DNS 层面的“拿真实 IP”，不决定走 DIRECT 还是 PROXY，分流还是看 `rules:`。
+## Fork 后自己定制
+
+不想改主仓库、想自己加减条目时，Fork 这个仓库再改自己的 Fork：
+
+1. GitHub 页面点 **Fork**，Fork 到自己的账号
+2. 在自己 Fork 里点 **Settings → Actions → General**，把 Actions 打开（Fork 默认是禁用的，不开就没有每日自动构建）
+3. 在自己 Fork 里改这三个地方（都是纯文本，不用改代码）：
+   - 想加一条上游没有的（比如 `+.vertexwan.cn`、`+.vertexwan.com`）：写进 `overlays/manual.list`，一行一条，行尾注释写原因
+   - 想去掉一条上游有的：写进 `overlays/exclude.list`，写域名即可（自身及子域都排除）
+   - 想换/加一个上游：改 `sources.yaml` 里的一段（id、tier、url、format）
+4. 改完不用手动构建：每天 00:00 UTC 自动跑一次，有变化就提交；急着要就去自己 Fork 的 **Actions → update fake-ip-filter → Run workflow** 手动跑一次
+5. 配置里把 URL 换成自己 Fork 的 raw 地址，例如 `https://raw.githubusercontent.com/<你的用户名>/mihomo-fakeip-filter/main/fakeip-filter.mrs`，其余照抄上面
+
+不要直接改 `fakeip-filter.list` / `.mrs` / `.yaml` 这些成品文件，每天构建时会按上游 + overlays 重新生成覆盖掉。
 
 ## 分层
 
@@ -60,6 +74,7 @@ rule-providers:
 4. 应用 `overlays/exclude.list`（排除），再并入 `overlays/manual.list`（手工补充，需在行尾注释写原因）
 5. 非法域名记入 `data_error`，不进成品，不静默丢弃
 6. 写成品 + `state.json` + `reports/latest.md` / `latest.json`（含每来源原始行数、新增/删除 diff）
+7. 有 mihomo 二进制时（`MIHOMO_BIN` 环境变量或 PATH 里的 `mihomo`）再跑 `mihomo convert-ruleset domain text fakeip-filter.list fakeip-filter.mrs` 出二进制版；没有就跳过。转换是确定性的，同一输入每次产出同一字节
 
 ```bash
 python3 scripts/build.py                        # 正常构建
@@ -68,7 +83,7 @@ python3 scripts/build.py --no-fetch            # 用 snapshots/ 离线重建
 python3 scripts/build.py --check-only          # 只拉取校验，不写成品
 ```
 
-自动更新：`.github/workflows/update.yml` 每天 00:00 UTC（08:00 北京时间，晚于 DustinWin 和 QuixoticHeart 当天的构建）跑一次，有变化才提交。
+自动更新：`.github/workflows/update.yml` 每天 00:00 UTC（08:00 北京时间，晚于 DustinWin 和 QuixoticHeart 当天的构建）跑一次，有变化才提交。workflow 里先下载最新版 mihomo 二进制（`MIHOMO_BIN`），再跑构建，所以 `.mrs` 每天跟着成品一起更新；下载失败时构建继续出 `.list` / `.yaml`，只跳过 `.mrs`。
 
 ## 本地改动
 
