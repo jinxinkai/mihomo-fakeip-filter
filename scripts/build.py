@@ -25,11 +25,17 @@
     如 +.example.com 在，则 example.com、+.sub.example.com 都丢。
   校验: 非法域名（空格、连续 ..、首尾 -/.、含 _ 以外的非法字符等）记入
   data_error，不进成品，不静默丢弃。
+  另出 fakeip-filter.mrs：有 mihomo 二进制时（`MIHOMO_BIN` 环境变量或 PATH
+  里的 `mihomo`）跑 `mihomo convert-ruleset domain text` 编译；没有就跳过，
+  只出 .list/.yaml。转换失败会删掉可能过期的 .mrs，不发 stale 文件。
 """
 import argparse
 import hashlib
 import json
+import os
 import re
+import shutil
+import subprocess
 import sys
 import urllib.request
 from datetime import datetime, timezone
@@ -367,6 +373,46 @@ def render_classical(suffix, exact, wildcard, meta):
     return "\n".join(out) + "\n"
 
 
+def find_mihomo():
+    # MIHOMO_BIN 优先，其次 PATH 里的 mihomo
+    p = os.environ.get("MIHOMO_BIN")
+    if p and Path(p).exists():
+        return p
+    return shutil.which("mihomo")
+
+
+def build_mrs():
+    """把 fakeip-filter.list 编译成 fakeip-filter.mrs（二进制规则集）。
+
+    找不到 mihomo 二进制时跳过（本地无二进制的构建仍出 .list/.yaml）。
+    转换失败则删掉可能过期的 .mrs，避免发 stale 文件，返回 False。
+    convert-ruleset 是确定性的：同一输入每次产出同一字节（已实测两次 sha256 一致）。
+    """
+    mihomo = find_mihomo()
+    mrs_path = ROOT / "fakeip-filter.mrs"
+    if not mihomo:
+        log("mrs: 跳过（找不到 mihomo 二进制；设 MIHOMO_BIN 或把它放进 PATH）")
+        return True
+    try:
+        r = subprocess.run(
+            [mihomo, "convert-ruleset", "domain", "text",
+             str(ROOT / "fakeip-filter.list"), str(mrs_path)],
+            capture_output=True, text=True, timeout=120)
+    except Exception as e:
+        log(f"mrs: 转换异常: {e}")
+        if mrs_path.exists():
+            mrs_path.unlink()
+        return False
+    if r.returncode != 0:
+        log(f"mrs: 转换失败: {(r.stderr or r.stdout).strip()}")
+        if mrs_path.exists():
+            mrs_path.unlink()
+        return False
+    h = hashlib.sha256(mrs_path.read_bytes()).hexdigest()[:12]
+    log(f"mrs: 已写 fakeip-filter.mrs ({mrs_path.stat().st_size} 字节，sha256 {h})")
+    return True
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--include-crosscheck", action="store_true")
@@ -507,6 +553,8 @@ def main():
                     "per_source": per_source}, ensure_ascii=False, indent=2),
         encoding="utf-8")
     log("已写 fakeip-filter.list / fakeip-filter-classical.yaml / state.json / reports/latest.*")
+    if not build_mrs():
+        log("mrs: 转换失败，构建继续（.list/.yaml 正常）")
     return 0
 
 
