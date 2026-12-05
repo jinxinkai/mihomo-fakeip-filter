@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-12-05T12:21:41Z",
+  "counts": {
+    "suffix": 227,
+    "exact": 494,
+    "wildcard": 30,
+    "total": 751
+  },
+  "per_source": {
+    "v2fly-private": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/private",
+      "raw_lines": 193,
+      "parsed_suffix": 118,
+      "sha256": "b1de221f355a",
+      "in_output": true
+    },
+    "v2fly-connectivity-check": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/connectivity-check",
+      "raw_lines": 71,
+      "parsed_suffix": 11,
+      "sha256": "ea4186ce91fc",
+      "in_output": true
+    },
+    "v2fly-category-ntp": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ntp",
+      "raw_lines": 93,
+      "parsed_suffix": 41,
+      "sha256": "621b8ef74b8b",
+      "in_output": true
+    },
+    "v2fly-category-stun": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-stun",
+      "raw_lines": 359,
+      "parsed_suffix": 1,
+      "sha256": "59fef97855e7",
+      "in_output": true
+    },
+    "shellcrash": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/juewuy/ShellCrash/dev/public/fake_ip_filter.list",
+      "raw_lines": 160,
+      "parsed_suffix": 42,
+      "sha256": "84f98ef35352",
+      "in_output": true
+    },
+    "blackmatrix7-lan": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list",
+      "raw_lines": 151,
+      "parsed_suffix": 5,
+      "sha256": "65decf7849f3",
+      "in_output": true
+    },
+    "dustinwin-fakeip-filter": {
+      "status": "ok",
+      "tier": "merged",
+      "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/fakeip-filter.list",
+      "raw_lines": 557,
+      "parsed_suffix": 0,
+      "sha256": "92234d0fd12d",
+      "in_output": true
+    },
+    "dustinwin-private": {
+      "status": "ok",
+      "tier": "merged",
+      "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/private.list",
+      "raw_lines": 137,
+      "parsed_suffix": 0,
+      "sha256": "371dd551908a",
+      "in_output": true
+    },
+    "quixoticheart-fake-ip-filter": {
+      "status": "ok",
+      "tier": "merged",
+      "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/fake-ip-filter.list",
+      "raw_lines": 140,
+      "parsed_suffix": 16,
+      "sha256": "d7e37283f217",
+      "in_output": true
+    },
+    "void-rules-bypass": {
+      "status": "ok",
+      "tier": "crosscheck",
+      "url": "https://raw.githubusercontent.com/VoidInTheShell/void-rules/main/dist/fake-ip-bypass/mihomo-classical.yaml",
+      "raw_lines": 3220,
+      "parsed_suffix": 2685,
+      "sha256": "fd608000f792",
+      "in_output": false
+    }
+  }
+}
