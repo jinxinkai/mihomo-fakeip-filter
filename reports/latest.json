@@ -1,0 +1,910 @@
+{
+  "generated_at": "2026-12-05T12:21:41Z",
+  "counts": {
+    "suffix": 227,
+    "exact": 494,
+    "wildcard": 30,
+    "total": 751
+  },
+  "per_source": {
+    "v2fly-private": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/private",
+      "raw_lines": 193,
+      "parsed_suffix": 118,
+      "sha256": "b1de221f355a",
+      "in_output": true
+    },
+    "v2fly-connectivity-check": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/connectivity-check",
+      "raw_lines": 71,
+      "parsed_suffix": 11,
+      "sha256": "ea4186ce91fc",
+      "in_output": true
+    },
+    "v2fly-category-ntp": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ntp",
+      "raw_lines": 93,
+      "parsed_suffix": 41,
+      "sha256": "621b8ef74b8b",
+      "in_output": true
+    },
+    "v2fly-category-stun": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-stun",
+      "raw_lines": 359,
+      "parsed_suffix": 1,
+      "sha256": "59fef97855e7",
+      "in_output": true
+    },
+    "shellcrash": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/juewuy/ShellCrash/dev/public/fake_ip_filter.list",
+      "raw_lines": 160,
+      "parsed_suffix": 42,
+      "sha256": "84f98ef35352",
+      "in_output": true
+    },
+    "blackmatrix7-lan": {
+      "status": "ok",
+      "tier": "core",
+      "url": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/Lan/Lan.list",
+      "raw_lines": 151,
+      "parsed_suffix": 5,
+      "sha256": "65decf7849f3",
+      "in_output": true
+    },
+    "dustinwin-fakeip-filter": {
+      "status": "ok",
+      "tier": "merged",
+      "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/fakeip-filter.list",
+      "raw_lines": 557,
+      "parsed_suffix": 0,
+      "sha256": "92234d0fd12d",
+      "in_output": true
+    },
+    "dustinwin-private": {
+      "status": "ok",
+      "tier": "merged",
+      "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/private.list",
+      "raw_lines": 137,
+      "parsed_suffix": 0,
+      "sha256": "371dd551908a",
+      "in_output": true
+    },
+    "quixoticheart-fake-ip-filter": {
+      "status": "ok",
+      "tier": "merged",
+      "url": "https://raw.githubusercontent.com/QuixoticHeart/rule-set/ruleset/meta/domain/fake-ip-filter.list",
+      "raw_lines": 140,
+      "parsed_suffix": 16,
+      "sha256": "d7e37283f217",
+      "in_output": true
+    },
+    "void-rules-bypass": {
+      "status": "ok",
+      "tier": "crosscheck",
+      "url": "https://raw.githubusercontent.com/VoidInTheShell/void-rules/main/dist/fake-ip-bypass/mihomo-classical.yaml",
+      "raw_lines": 3220,
+      "parsed_suffix": 2685,
+      "sha256": "fd608000f792",
+      "in_output": false
+    }
+  },
+  "added": [],
+  "removed": [],
+  "unexpressible": [
+    {
+      "source": "v2fly-private",
+      "raw": "regexp:^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$",
+      "reason": "keyword/regexp 无法用 domain 列表表达"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,0.0.0.0/8,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,10.0.0.0/8,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,100.64.0.0/10,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,127.0.0.0/8,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,169.254.0.0/16,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,172.16.0.0/12,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,192.0.0.0/24,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,192.0.2.0/24,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,192.168.0.0/16,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,192.88.99.0/24,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,198.18.0.0/15,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,198.51.100.0/24,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,203.0.113.0/24,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR,224.0.0.0/3,no-resolve",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR6,::/127,no-resolve",
+      "reason": "IP-CIDR6 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR6,fc00::/7,no-resolve",
+      "reason": "IP-CIDR6 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR6,fe80::/10,no-resolve",
+      "reason": "IP-CIDR6 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "blackmatrix7-lan",
+      "raw": "IP-CIDR6,ff00::/8,no-resolve",
+      "reason": "IP-CIDR6 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.126\\.net$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.[^.]+\\.xboxlive\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.apple\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.arpa$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.direct$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.epicgames\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.example$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.ff14\\.sdo\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.ffxiv\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.finalfantasyxiv\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.github\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.home\\.arpa$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.icloud\\-content\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.icloud\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.invalid$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.kuwo\\.cn$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.lan$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.link$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.linksys\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.linksyssmartwifi\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.local$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.localdomain$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.localhost$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.mcdn\\.bilivideo\\.cn$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.microsoft\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.music\\.163\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.music\\.migu\\.cn$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.n\\.n\\.srv\\.nintendo\\.net$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.ntp\\.org\\.cn$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.pool\\.ntp\\.org$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.router\\.asus\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.square\\-enix\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.steamcontent\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.steampowered\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.steamstatic\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.test$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.time\\.edu\\.cn$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.windowsupdate\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.xiami\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^[^.]+\\.y\\.qq\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^dc\\._msdcs\\.[^.]+\\.[^.]+$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^gc\\._msdcs\\.[^.]+\\.[^.]+$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^localhost\\.[^.]+\\.weixin\\.qq\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^ntp1\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^ntp2\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^ntp3\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^ntp4\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^ntp5\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^ntp6\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^ntp7\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^ntp\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^pdc\\._msdcs\\.[^.]+\\.[^.]+$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time1\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time2\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time3\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time4\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time5\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time6\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time7\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time\\.[^.]+\\.[^.]+$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time\\.[^.]+\\.[^.]+\\.[^.]+$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time\\.[^.]+\\.apple\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time\\.[^.]+\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time\\.[^.]+\\.edu\\.cn$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^time\\.[^.]+\\.gov$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^xbox\\.[^.]+\\.[^.]+\\.microsoft\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "DOMAIN-REGEX,^xbox\\.[^.]+\\.microsoft\\.com$",
+      "reason": "DOMAIN-REGEX 无法用 domain 列表表达"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,101.32.104.4/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,101.32.104.41/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,101.32.104.56/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,101.32.118.25/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,101.32.133.16/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,101.32.133.209/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,101.32.133.53/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,101.71.154.241/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,103.126.92.132/31",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,103.238.16.0/23",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,103.4.114.233/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,103.4.115.248/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,103.7.28.0/22",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,112.13.119.17/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,112.13.119.18/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,112.13.122.1/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,112.13.122.4/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,115.236.118.33/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,115.236.118.34/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,115.236.121.1/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,115.236.121.4/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,118.24.63.156/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,119.147.8.78/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,120.41.44.0/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,122.5.0.129/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,129.226.107.244/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,129.226.3.47/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,137.221.105.2/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,140.249.239.0/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,140.249.28.0/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,150.138.137.0/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,150.139.143.0/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,182.162.116.1/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,182.162.132.1/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,182.162.135.1/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,182.92.170.253/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,185.60.112.157/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,185.60.112.158/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,185.60.114.159/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,193.112.159.225/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,202.9.67.254/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,202.9.67.59/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,203.66.81.98/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,203.69.111.4/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,210.242.235.6/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,210.71.148.11/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,211.115.104.1/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,211.234.110.1/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,222.231.22.1/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,223.252.199.66/31",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,24.105.30.129/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,24.105.62.129/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,27.159.95.0/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,39.105.175.128/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,39.105.63.80/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,45.254.48.1/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,47.100.127.239/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,54.207.104.145/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,54.207.107.12/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,54.94.196.47/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,58.58.81.129/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.160.195/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.160.197/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.179.214/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.181.155/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.181.35/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.181.38/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.181.60/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.19.33/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.21.14/31",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    },
+    {
+      "source": "void-rules-bypass",
+      "raw": "IP-CIDR,59.111.238.29/32",
+      "reason": "IP-CIDR 是 IP/端口规则，fake-ip-filter 只收域名"
+    }
+  ],
+  "unexpressible_total": 158,
+  "data_error": [
+    {
+      "source": "shellcrash",
+      "raw": "mijia cloud",
+      "reason": "invalid domain"
+    },
+    {
+      "source": "quixoticheart-fake-ip-filter",
+      "raw": "mijia cloud",
+      "reason": "invalid domain"
+    }
+  ],
+  "data_error_total": 2,
+  "removed_by_exclude": []
+}
