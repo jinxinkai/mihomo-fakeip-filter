@@ -1,4 +1,4 @@
-# generated 2026-12-07T04:56:53Z — payload for behavior: classical
+# generated 2026-12-08T08:53:04Z — payload for behavior: classical
 # counts: suffix=227 exact=494 wildcard=30
 payload:
   - DOMAIN-SUFFIX,1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa

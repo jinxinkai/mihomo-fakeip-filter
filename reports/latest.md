@@ -1,4 +1,4 @@
-# fake-ip-filter 构建报告 — 2026-12-07T04:56:53Z
+# fake-ip-filter 构建报告 — 2026-12-08T08:53:04Z
 
 成品：suffix 227 / exact 494 / wildcard 30 / 合计 751
 新增 0 条，删除 0 条（相对上次成品）
