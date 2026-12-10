@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-09T08:19:24Z",
+  "generated_at": "2026-12-10T11:52:19Z",
   "counts": {
-    "suffix": 227,
-    "exact": 494,
+    "suffix": 225,
+    "exact": 493,
     "wildcard": 30,
-    "total": 751
+    "total": 748
   },
   "per_source": {
     "v2fly-private": {
@@ -29,9 +29,9 @@
       "status": "ok",
       "tier": "core",
       "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/category-ntp",
-      "raw_lines": 93,
-      "parsed_suffix": 41,
-      "sha256": "621b8ef74b8b",
+      "raw_lines": 94,
+      "parsed_suffix": 39,
+      "sha256": "ea294d87fa0b",
       "in_output": true
     },
     "v2fly-category-stun": {
@@ -65,9 +65,9 @@
       "status": "ok",
       "tier": "merged",
       "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/fakeip-filter.list",
-      "raw_lines": 557,
+      "raw_lines": 554,
       "parsed_suffix": 0,
-      "sha256": "92234d0fd12d",
+      "sha256": "31acf55eec74",
       "in_output": true
     },
     "dustinwin-private": {
@@ -93,13 +93,32 @@
       "tier": "crosscheck",
       "url": "https://raw.githubusercontent.com/VoidInTheShell/void-rules/main/dist/fake-ip-bypass/mihomo-classical.yaml",
       "raw_lines": 3220,
-      "parsed_suffix": 2685,
+      "parsed_suffix": 2687,
       "sha256": "fd608000f792",
       "in_output": false
     }
   },
-  "added": [],
-  "removed": [],
+  "added": [
+    "ntp.ufe.cz",
+    "stdtime.gov.hk",
+    "time.chu.nrc.ca",
+    "time.hko.hk",
+    "time.nrc.ca",
+    "time.smg.gov.mo",
+    "time.ufe.cz"
+  ],
+  "removed": [
+    "+.ntp.ufe.cz",
+    "+.time.nrc.ca",
+    "ntp-b.nist.gov",
+    "ntp-c.colorado.edu",
+    "ntp-d.nist.gov",
+    "ntp-wwv.nist.gov",
+    "ut1-time.colorado.edu",
+    "utcnist.colorado.edu",
+    "utcnist2.colorado.edu",
+    "utcnist3.colorado.edu"
+  ],
   "unexpressible": [
     {
       "source": "v2fly-private",

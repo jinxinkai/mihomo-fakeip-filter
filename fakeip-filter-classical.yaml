@@ -1,5 +1,5 @@
-# generated 2026-12-09T08:19:24Z — payload for behavior: classical
-# counts: suffix=227 exact=494 wildcard=30
+# generated 2026-12-10T11:52:19Z — payload for behavior: classical
+# counts: suffix=225 exact=493 wildcard=30
 payload:
   - DOMAIN-SUFFIX,1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa
   - DOMAIN-SUFFIX,10.in-addr.arpa
@@ -175,7 +175,6 @@ payload:
   - DOMAIN-SUFFIX,ntp.t.ring.gr.jp
   - DOMAIN-SUFFIX,ntp.tohoku.ac.jp
   - DOMAIN-SUFFIX,ntp.tut.ac.jp
-  - DOMAIN-SUFFIX,ntp.ufe.cz
   - DOMAIN-SUFFIX,ntp0.ring.gr.jp
   - DOMAIN-SUFFIX,ntp1.jst.mfeed.ad.jp
   - DOMAIN-SUFFIX,ntp1.plala.or.jp
@@ -213,7 +212,6 @@ payload:
   - DOMAIN-SUFFIX,test
   - DOMAIN-SUFFIX,test.steampowered.com
   - DOMAIN-SUFFIX,time.edu.cn
-  - DOMAIN-SUFFIX,time.nrc.ca
   - DOMAIN-SUFFIX,tplinkwifi.net
   - DOMAIN-SUFFIX,tplogin.cn
   - DOMAIN-SUFFIX,ts.net
@@ -270,13 +268,10 @@ payload:
   - DOMAIN,networkcheck.kde.org
   - DOMAIN,nishub1.10010.com
   - DOMAIN,nmcheck.gnome.org
-  - DOMAIN,ntp-b.nist.gov
-  - DOMAIN,ntp-c.colorado.edu
-  - DOMAIN,ntp-d.nist.gov
-  - DOMAIN,ntp-wwv.nist.gov
   - DOMAIN,ntp.aliyun.com
   - DOMAIN,ntp.time.nl
   - DOMAIN,ntp.ubuntu.com
+  - DOMAIN,ntp.ufe.cz
   - DOMAIN,ntp0.ntp-servers.net
   - DOMAIN,ntp1.aliyun.com
   - DOMAIN,ntp1.ntp-servers.net
@@ -316,6 +311,7 @@ payload:
   - DOMAIN,songsearch.kugou.com
   - DOMAIN,static.adtidy.org
   - DOMAIN,staticauth.openrelay.metered.ca
+  - DOMAIN,stdtime.gov.hk
   - DOMAIN,stun.12connect.com
   - DOMAIN,stun.12voip.com
   - DOMAIN,stun.1cbit.ru
@@ -691,12 +687,17 @@ payload:
   - DOMAIN,time.apple.com
   - DOMAIN,time.asia.apple.com
   - DOMAIN,time.aws.com
+  - DOMAIN,time.chu.nrc.ca
   - DOMAIN,time.cloudflare.com
   - DOMAIN,time.euro.apple.com
   - DOMAIN,time.facebook.com
   - DOMAIN,time.google.com
+  - DOMAIN,time.hko.hk
   - DOMAIN,time.izatcloud.net
   - DOMAIN,time.nist.gov
+  - DOMAIN,time.nrc.ca
+  - DOMAIN,time.smg.gov.mo
+  - DOMAIN,time.ufe.cz
   - DOMAIN,time.windows.com
   - DOMAIN,time.xtracloud.net
   - DOMAIN,time1.facebook.com
@@ -709,11 +710,7 @@ payload:
   - DOMAIN,time4.google.com
   - DOMAIN,time5.facebook.com
   - DOMAIN,trackercdn.kugou.com
-  - DOMAIN,ut1-time.colorado.edu
   - DOMAIN,ut1-wwv.nist.gov
-  - DOMAIN,utcnist.colorado.edu
-  - DOMAIN,utcnist2.colorado.edu
-  - DOMAIN,utcnist3.colorado.edu
   - DOMAIN,wifi.vivo.com.cn
   - DOMAIN,www.asusrouter.com
   - DOMAIN,www.gstatic.com
