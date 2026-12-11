@@ -1,7 +1,7 @@
-# fake-ip-filter 构建报告 — 2026-12-10T11:52:19Z
+# fake-ip-filter 构建报告 — 2026-12-11T12:37:11Z
 
 成品：suffix 225 / exact 493 / wildcard 30 / 合计 748
-新增 7 条，删除 10 条（相对上次成品）
+新增 0 条，删除 0 条（相对上次成品）
 无法表达（keyword/regexp）：158 条；数据错误：2 条
 
 ## 来源
@@ -16,29 +16,6 @@
 - dustinwin-private (merged): ok，原始 137 行，进成品：True
 - quixoticheart-fake-ip-filter (merged): ok，原始 140 行，进成品：True
 - void-rules-bypass (crosscheck): ok，原始 3220 行，进成品：False
-
-## 新增
-
-- `ntp.ufe.cz`
-- `stdtime.gov.hk`
-- `time.chu.nrc.ca`
-- `time.hko.hk`
-- `time.nrc.ca`
-- `time.smg.gov.mo`
-- `time.ufe.cz`
-
-## 删除
-
-- `+.ntp.ufe.cz`
-- `+.time.nrc.ca`
-- `ntp-b.nist.gov`
-- `ntp-c.colorado.edu`
-- `ntp-d.nist.gov`
-- `ntp-wwv.nist.gov`
-- `ut1-time.colorado.edu`
-- `utcnist.colorado.edu`
-- `utcnist2.colorado.edu`
-- `utcnist3.colorado.edu`
 
 ## 数据错误（未进成品）
 

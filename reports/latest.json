@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T11:52:19Z",
+  "generated_at": "2026-12-11T12:37:11Z",
   "counts": {
     "suffix": 225,
     "exact": 493,
@@ -98,27 +98,8 @@
       "in_output": false
     }
   },
-  "added": [
-    "ntp.ufe.cz",
-    "stdtime.gov.hk",
-    "time.chu.nrc.ca",
-    "time.hko.hk",
-    "time.nrc.ca",
-    "time.smg.gov.mo",
-    "time.ufe.cz"
-  ],
-  "removed": [
-    "+.ntp.ufe.cz",
-    "+.time.nrc.ca",
-    "ntp-b.nist.gov",
-    "ntp-c.colorado.edu",
-    "ntp-d.nist.gov",
-    "ntp-wwv.nist.gov",
-    "ut1-time.colorado.edu",
-    "utcnist.colorado.edu",
-    "utcnist2.colorado.edu",
-    "utcnist3.colorado.edu"
-  ],
+  "added": [],
+  "removed": [],
   "unexpressible": [
     {
       "source": "v2fly-private",
