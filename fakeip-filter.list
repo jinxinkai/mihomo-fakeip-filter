@@ -1,4 +1,4 @@
-# mihomo fake-ip-filter — merged, generated 2026-12-11T12:37:11Z
+# mihomo fake-ip-filter — merged, generated 2026-12-12T12:47:31Z
 # sources: v2fly-private,v2fly-connectivity-check,v2fly-category-ntp,v2fly-category-stun,shellcrash,blackmatrix7-lan,dustinwin-fakeip-filter,dustinwin-private,quixoticheart-fake-ip-filter
 # counts: suffix=225 exact=493 wildcard=30 total=748
 # usage: rule-provider behavior: domain, format: text; 或直接粘进 dns.fake-ip-filter
