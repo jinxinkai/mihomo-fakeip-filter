@@ -1,4 +1,4 @@
-# fake-ip-filter 构建报告 — 2026-12-18T02:58:35Z
+# fake-ip-filter 构建报告 — 2026-12-19T02:55:37Z
 
 成品：suffix 225 / exact 493 / wildcard 30 / 合计 748
 新增 0 条，删除 0 条（相对上次成品）
@@ -15,7 +15,7 @@
 - dustinwin-fakeip-filter (merged): ok，原始 554 行，进成品：True
 - dustinwin-private (merged): ok，原始 137 行，进成品：True
 - quixoticheart-fake-ip-filter (merged): ok，原始 140 行，进成品：True
-- void-rules-bypass (crosscheck): ok，原始 3220 行，进成品：False
+- void-rules-bypass (crosscheck): ok，原始 3218 行，进成品：False
 
 ## 数据错误（未进成品）
 

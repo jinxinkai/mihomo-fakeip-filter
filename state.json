@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T02:58:35Z",
+  "generated_at": "2026-12-19T02:55:37Z",
   "counts": {
     "suffix": 225,
     "exact": 493,
@@ -92,9 +92,9 @@
       "status": "ok",
       "tier": "crosscheck",
       "url": "https://raw.githubusercontent.com/VoidInTheShell/void-rules/main/dist/fake-ip-bypass/mihomo-classical.yaml",
-      "raw_lines": 3220,
+      "raw_lines": 3218,
       "parsed_suffix": 2687,
-      "sha256": "fd608000f792",
+      "sha256": "dd5585ce55b7",
       "in_output": false
     }
   }

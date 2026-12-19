@@ -19,7 +19,6 @@ payload:
 - DOMAIN,connectivitycheck.platform.hicloud.com
 - DOMAIN,connectivitycheck.platform.hihonorcloud.com
 - DOMAIN,detectportal.firefox.com
-- DOMAIN,dl.google.com
 - DOMAIN,dl.stream.qqmusic.qq.com
 - DOMAIN,dns.adguard.com
 - DOMAIN,edge-http.microsoft.com
@@ -96,7 +95,6 @@ payload:
 - DOMAIN,opencloud.wostore.cn
 - DOMAIN,ping.archlinux.org
 - DOMAIN,pool.ntp.org
-- DOMAIN,proxy.golang.org
 - DOMAIN,ps.res.netease.com
 - DOMAIN,redirect.archlinux.org
 - DOMAIN,resolver1.opendns.com
