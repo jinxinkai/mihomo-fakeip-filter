@@ -94,3 +94,7 @@ python3 scripts/build.py --check-only          # 只拉取校验，不写成品
 ## License
 
 MIT。上游各仓库的原始条款见其各自仓库；本仓库只做合并与归一化。
+
+## 友情链接
+
+- [LINUX DO](https://linux.do) — 新的理想型社区
