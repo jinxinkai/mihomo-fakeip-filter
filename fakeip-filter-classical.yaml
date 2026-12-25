@@ -1,5 +1,5 @@
-# generated 2026-12-24T03:56:54Z — payload for behavior: classical
-# counts: suffix=225 exact=493 wildcard=30
+# generated 2026-12-25T03:42:07Z — payload for behavior: classical
+# counts: suffix=228 exact=490 wildcard=30
 payload:
   - DOMAIN-SUFFIX,1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa
   - DOMAIN-SUFFIX,10.in-addr.arpa
@@ -127,6 +127,8 @@ payload:
   - DOMAIN-SUFFIX,icitymobile.mobi
   - DOMAIN-SUFFIX,internal
   - DOMAIN-SUFFIX,invalid
+  - DOMAIN-SUFFIX,ip6-localhost
+  - DOMAIN-SUFFIX,ip6-loopback
   - DOMAIN-SUFFIX,ipv6check-http.steamserver.net
   - DOMAIN-SUFFIX,ipv6check-udp.steamserver.net
   - DOMAIN-SUFFIX,jegotrip.com.cn
@@ -147,6 +149,7 @@ payload:
   - DOMAIN-SUFFIX,media.dssott.com
   - DOMAIN-SUFFIX,metered.live
   - DOMAIN-SUFFIX,microdone.cn
+  - DOMAIN-SUFFIX,miwifi.com
   - DOMAIN-SUFFIX,msftconnecttest.com
   - DOMAIN-SUFFIX,msftncsi.com
   - DOMAIN-SUFFIX,music.163.com
@@ -261,7 +264,6 @@ payload:
   - DOMAIN,mesu.apple.com
   - DOMAIN,metacubex.github.io
   - DOMAIN,metacubexd.pages.dev
-  - DOMAIN,miwifi.com
   - DOMAIN,music.taihe.com
   - DOMAIN,musicapi.taihe.com
   - DOMAIN,na.b.g-tun.com
@@ -470,7 +472,6 @@ payload:
   - DOMAIN,stun.mgn.ru
   - DOMAIN,stun.mit.de
   - DOMAIN,stun.mitake.com.tw
-  - DOMAIN,stun.miwifi.com
   - DOMAIN,stun.mixvoip.com
   - DOMAIN,stun.modulus.gr
   - DOMAIN,stun.moonlight-stream.org
@@ -714,7 +715,6 @@ payload:
   - DOMAIN,wifi.vivo.com.cn
   - DOMAIN,www.asusrouter.com
   - DOMAIN,www.gstatic.com
-  - DOMAIN,www.miwifi.com
   - DOMAIN,www.qualcomm.cn
   - DOMAIN,www.qualcomm.com
   - DOMAIN,xtratime.qcomgeo2.com

@@ -1,7 +1,7 @@
-# fake-ip-filter 构建报告 — 2026-12-24T03:56:54Z
+# fake-ip-filter 构建报告 — 2026-12-25T03:42:07Z
 
-成品：suffix 225 / exact 493 / wildcard 30 / 合计 748
-新增 0 条，删除 0 条（相对上次成品）
+成品：suffix 228 / exact 490 / wildcard 30 / 合计 748
+新增 3 条，删除 3 条（相对上次成品）
 无法表达（keyword/regexp）：158 条；数据错误：2 条
 
 ## 来源
@@ -13,9 +13,21 @@
 - shellcrash (core): ok，原始 160 行，进成品：True
 - blackmatrix7-lan (core): ok，原始 151 行，进成品：True
 - dustinwin-fakeip-filter (merged): ok，原始 554 行，进成品：True
-- dustinwin-private (merged): ok，原始 137 行，进成品：True
+- dustinwin-private (merged): ok，原始 140 行，进成品：True
 - quixoticheart-fake-ip-filter (merged): ok，原始 140 行，进成品：True
 - void-rules-bypass (crosscheck): ok，原始 3218 行，进成品：False
+
+## 新增
+
+- `+.ip6-localhost`
+- `+.ip6-loopback`
+- `+.miwifi.com`
+
+## 删除
+
+- `miwifi.com`
+- `stun.miwifi.com`
+- `www.miwifi.com`
 
 ## 数据错误（未进成品）
 

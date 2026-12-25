@@ -1,6 +1,6 @@
-# mihomo fake-ip-filter — merged, generated 2026-12-24T03:56:54Z
+# mihomo fake-ip-filter — merged, generated 2026-12-25T03:42:07Z
 # sources: v2fly-private,v2fly-connectivity-check,v2fly-category-ntp,v2fly-category-stun,shellcrash,blackmatrix7-lan,dustinwin-fakeip-filter,dustinwin-private,quixoticheart-fake-ip-filter
-# counts: suffix=225 exact=493 wildcard=30 total=748
+# counts: suffix=228 exact=490 wildcard=30 total=748
 # usage: rule-provider behavior: domain, format: text; 或直接粘进 dns.fake-ip-filter
 # suffix 段: +.domain 形式；exact 段: 裸域名只匹配自身；wildcard 段: 含 * 的模式原样保留
 
@@ -131,6 +131,8 @@
 +.icitymobile.mobi
 +.internal
 +.invalid
++.ip6-localhost
++.ip6-loopback
 +.ipv6check-http.steamserver.net
 +.ipv6check-udp.steamserver.net
 +.jegotrip.com.cn
@@ -151,6 +153,7 @@
 +.media.dssott.com
 +.metered.live
 +.microdone.cn
++.miwifi.com
 +.msftconnecttest.com
 +.msftncsi.com
 +.music.163.com
@@ -267,7 +270,6 @@ mdn.open.wo.cn
 mesu.apple.com
 metacubex.github.io
 metacubexd.pages.dev
-miwifi.com
 music.taihe.com
 musicapi.taihe.com
 na.b.g-tun.com
@@ -476,7 +478,6 @@ stun.meetwife.com
 stun.mgn.ru
 stun.mit.de
 stun.mitake.com.tw
-stun.miwifi.com
 stun.mixvoip.com
 stun.modulus.gr
 stun.moonlight-stream.org
@@ -720,7 +721,6 @@ ut1-wwv.nist.gov
 wifi.vivo.com.cn
 www.asusrouter.com
 www.gstatic.com
-www.miwifi.com
 www.qualcomm.cn
 www.qualcomm.com
 xtratime.qcomgeo2.com

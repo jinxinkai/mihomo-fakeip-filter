@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-24T03:56:54Z",
+  "generated_at": "2026-12-25T03:42:07Z",
   "counts": {
-    "suffix": 225,
-    "exact": 493,
+    "suffix": 228,
+    "exact": 490,
     "wildcard": 30,
     "total": 748
   },
@@ -74,9 +74,9 @@
       "status": "ok",
       "tier": "merged",
       "url": "https://raw.githubusercontent.com/DustinWin/ruleset_geodata/mihomo-ruleset/private.list",
-      "raw_lines": 137,
-      "parsed_suffix": 0,
-      "sha256": "371dd551908a",
+      "raw_lines": 140,
+      "parsed_suffix": 3,
+      "sha256": "d3a37eea32b7",
       "in_output": true
     },
     "quixoticheart-fake-ip-filter": {
@@ -98,8 +98,16 @@
       "in_output": false
     }
   },
-  "added": [],
-  "removed": [],
+  "added": [
+    "+.ip6-localhost",
+    "+.ip6-loopback",
+    "+.miwifi.com"
+  ],
+  "removed": [
+    "miwifi.com",
+    "stun.miwifi.com",
+    "www.miwifi.com"
+  ],
   "unexpressible": [
     {
       "source": "v2fly-private",
