@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T03:42:07Z",
+  "generated_at": "2026-12-26T03:40:23Z",
   "counts": {
     "suffix": 228,
     "exact": 490,
@@ -98,16 +98,8 @@
       "in_output": false
     }
   },
-  "added": [
-    "+.ip6-localhost",
-    "+.ip6-loopback",
-    "+.miwifi.com"
-  ],
-  "removed": [
-    "miwifi.com",
-    "stun.miwifi.com",
-    "www.miwifi.com"
-  ],
+  "added": [],
+  "removed": [],
   "unexpressible": [
     {
       "source": "v2fly-private",
